@@ -38,11 +38,11 @@ describe("generateReply", () => {
   });
 
   test("/chiste devuelve un chiste sobre CI", () => {
-    expect(generateReply("/fallo")).toContain("tests");
+    expect(generateReply("/chiste")).toContain("tests");
   });
 
   test("/quien explica que el bot es simulado", () => {
-    const reply = generateReply("Soy tilin");
+    const reply = generateReply("¿Quién eres?");
     expect(reply).toContain("bot simulado");
     expect(reply).toContain("deterministas");
   });
