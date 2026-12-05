@@ -52,7 +52,7 @@ describe("generateReply", () => {
   });
 
   test("/echo sin texto devuelve una ayuda", () => {
-    expect(generateReply("/echo-fallo")).toContain("Escribe algo");
+    expect(generateReply("/echo")).toContain("Escribe algo");
   });
 
   test("un mensaje desconocido recibe una respuesta de fallback", () => {
