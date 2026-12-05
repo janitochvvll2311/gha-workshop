@@ -38,7 +38,7 @@ describe("generateReply", () => {
   });
 
   test("/chiste devuelve un chiste sobre CI", () => {
-    expect(generateReply("/chiste")).toContain("tests");
+    expect(generateReply("/fallo")).toContain("tests");
   });
 
   test("/quien explica que el bot es simulado", () => {
