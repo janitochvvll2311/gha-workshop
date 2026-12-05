@@ -34,7 +34,7 @@ describe("generateReply", () => {
   test("/ayuda lista los comandos disponibles", () => {
     const reply = generateReply("/ayuda");
     expect(reply).toContain("/echo");
-    expect(reply).toContain("/chiste");
+    expect(reply).toContain("/chiste-fallo");
   });
 
   test("/chiste devuelve un chiste sobre CI", () => {
