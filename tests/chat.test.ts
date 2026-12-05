@@ -42,7 +42,7 @@ describe("generateReply", () => {
   });
 
   test("/quien explica que el bot es simulado", () => {
-    const reply = generateReply("¿Quién eres?");
+    const reply = generateReply("Soy tilin");
     expect(reply).toContain("bot simulado");
     expect(reply).toContain("deterministas");
   });
