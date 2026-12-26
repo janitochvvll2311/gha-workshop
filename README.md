@@ -110,3 +110,6 @@ Si encuentras un problema de seguridad, sigue las instrucciones de [SECURITY.md]
 MIT. Consulta [LICENSE](LICENSE).
 
 <!-- followup-post-merge -->
+
+<!-- skip-icon -->
+<!-- skip-icon-2 -->
