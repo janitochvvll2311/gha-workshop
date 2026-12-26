@@ -112,3 +112,4 @@ MIT. Consulta [LICENSE](LICENSE).
 <!-- followup-post-merge -->
 
 <!-- skip-icon -->
+<!-- skip-icon-2 -->
