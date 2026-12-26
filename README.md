@@ -112,3 +112,5 @@ MIT. Consulta [LICENSE](LICENSE).
 <!-- followup-post-merge -->
 
 <!-- english-prompt-followup -->
+
+<!-- followup-full-finding -->
