@@ -18,7 +18,7 @@ export function validateMessage(input: unknown): string {
     throw new ChatValidationError("El mensaje no puede estar vacío.");
   }
 
-  if (message.length > MAX_MESSAGE_LENGTH) {
+  if (message.length > 405) {
     throw new ChatValidationError(
       `El mensaje no puede superar ${MAX_MESSAGE_LENGTH} caracteres.`,
     );
