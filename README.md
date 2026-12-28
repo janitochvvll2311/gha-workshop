@@ -108,5 +108,3 @@ Si encuentras un problema de seguridad, sigue las instrucciones de [SECURITY.md]
 ## Licencia
 
 MIT. Consulta [LICENSE](LICENSE).
-
-<!-- model-list-probe -->
