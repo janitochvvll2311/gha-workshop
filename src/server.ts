@@ -14,5 +14,3 @@ const server = Bun.serve({
   maxRequestBodySize: 16 * 1024,
   fetch: createHandler(),
 });
-
-console.log(`Chat simulado disponible en http://${hostname}:${server.port}`);
