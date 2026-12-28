@@ -1,114 +1,83 @@
-# GHA Workshop
+# Lumbre UI
 
-[![CI](https://github.com/janitochvvll2311/gha-workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/janitochvvll2311/gha-workshop/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/lumbre-ui/lumbre-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/lumbre-ui/lumbre-ui/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@lumbre-ui/components?label=npm)](https://www.npmjs.com/package/@lumbre-ui/components)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/janitochvvll2311)
 
-Taller práctico de **GitHub Actions** usando una aplicación de chat simulado con **Bun**, Docker y un Pull Request real.
+Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-El objetivo no es construir una IA: el bot responde con reglas deterministas para que los tests sean reproducibles y el repositorio pueda ser público sin secretos ni claves de API.
+**Estado:** `0.2.0` publicado en npm con OIDC y provenance y repositorio público. Los 86 componentes tienen el DoD manual cerrado y la documentación integrada en `/docs`; antes de `1.0.0` quedan la validación con apps piloto, la revisión nativa del catálogo español y la congelación de API. `lm-combobox` se descartó a favor de `lm-select` o de la composición `lm-input` + `lm-popover` + `lm-list`. `main` está protegida y CI, Dependabot, secret scanning y CodeQL están activos.
 
-## Qué vas a aprender
+- Paquetes previstos: `@lumbre-ui/*`
+- Homepage: [lumbre-ui.github.io/lumbre-ui](https://lumbre-ui.github.io/lumbre-ui/)
+- Etiquetas: `<lm-*>`
+- Toolchain: Bun + Lit + TypeScript
+- Plan completo: [PLAN.md](./PLAN.md)
+- Decisiones: [PLAN.md §15](./PLAN.md#15-decisiones-de-diseño-y-proceso)
+- Contratos y ADRs: [docs](./docs/README.md)
+- Dirección visual: [docs/visual-direction.md](./docs/visual-direction.md)
+- Contribución: [CONTRIBUTING.md](./CONTRIBUTING.md)
+- Seguridad: [SECURITY.md](./SECURITY.md)
 
-- Qué es un runner y por qué debe ser efímero.
-- Cómo reproducir un job de CI con Docker.
-- Cómo convertir pasos manuales en un script reproducible.
-- Cómo ejecutar workflows localmente con `gh act`.
-- Cómo separar un script en pasos visibles dentro de un workflow.
-- Cómo usar acciones de terceros fijadas por SHA.
-- Cómo proteger `main` y exigir CI en cada Pull Request.
-- Qué configuración necesita un repositorio público para ser seguro.
+## Instalación
 
-## Inicio rápido
-
-Requisitos: Bun 1.4.4, Git, Docker y, para el taller, `gh` + `gh act`.
-
-```bash
-git clone https://github.com/janitochvvll2311/gha-workshop.git
-cd gha-workshop
-bun install --frozen-lockfile
-bun test
-bun run dev
-```
-
-Abre `http://localhost:3000`.
-
-### Docker
+Con Bun:
 
 ```bash
-docker build -t gha-workshop:local .
-docker run --rm -p 3000:3000 gha-workshop:local
+bun add @lumbre-ui/components @lumbre-ui/tokens
 ```
 
-O con Compose:
+Con npm:
 
 ```bash
-docker compose up --build
+npm install @lumbre-ui/components @lumbre-ui/tokens
 ```
 
-## Taller
-
-Duración: **3 h 20 min de contenido + buffer**, máximo 4 horas.
-
-| Bloque | Guía | Tiempo |
-|---|---|---:|
-| 0 | [Preparación](docs/00-preparacion.md) | 15 min |
-| 1 | [Runner manual con Docker](docs/01-runner-manual.md) | 35 min |
-| 2 | [Script de automatización](docs/02-script.md) | 25 min |
-| 3 | [`gh act` y workflow con script](docs/03-act.md) | 30 min |
-| 4 | [Pasos explícitos en el workflow](docs/04-workflow-pasos.md) | 25 min |
-| 5 | [Acciones de terceros](docs/05-acciones.md) | 25 min |
-| 6 | [PR real y branch protection](docs/06-pr-real.md) | 30 min |
-| 7 | [Retos opcionales](docs/07-retos.md) | 15 min |
-
-Material de apoyo:
-
-- [Planificación del taller](docs/planificacion.md)
-- [Verificación end-to-end](docs/verificacion.md)
-- [Solución de problemas](docs/troubleshooting.md)
-- [Guía del facilitador](docs/facilitator.md)
-- [Contribuir](CONTRIBUTING.md)
-- [Seguridad](SECURITY.md)
-
-## Estructura
-
-```text
-.github/        Workflow de CI, Dependabot y plantilla de PR
-docker/         Runner de práctica e imagen para gh act
-docs/           Material del taller y planificación
-public/         Interfaz del chat
-scripts/        Preflight, receta de CI y orquestador local
-src/            Servidor Bun y lógica del bot
-tests/          Tests unitarios y de integración
+```ts
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/components/button';
 ```
 
-## Comandos útiles
+Cada componente tiene su propio entry point (`@lumbre-ui/components/button`,
+`@lumbre-ui/components/dialog`, …) para mantener el bundle pequeño. Los
+paquetes se publican en lockstep bajo `@lumbre-ui/*`.
+
+## Desarrollo
 
 ```bash
-bun run dev            # servidor con recarga
-bun test               # tests
-bun run typecheck      # TypeScript sin emitir
-bash scripts/preflight.sh
-bash scripts/local-ci.sh
-gh act workflow_dispatch -j test
+bun install
+bun run dev          # unified site on 0.0.0.0:5179
+bun run test         # unit tests
+bun run test:browser # Chromium + Firefox + WebKit + axe
+bun run build
 ```
 
-## Seguridad
+El proceso de release está en [docs/release.md](./docs/release.md).
 
-Este repositorio es público y educativo:
+The site is served at `http://0.0.0.0:5179`. It exposes `/` as the landing index and `/docs` for guides, component pages, recipes, ADRs and the generated API reference. Each component page includes its live default example and embedded configuration playground. The standalone `/playground` route has been retired; the playground lives inside the documentation pages.
 
-- No contiene secretos ni claves de API.
-- El workflow usa `permissions: contents: read`.
-- Las acciones están fijadas por SHA completo.
-- No se usa `pull_request_target`.
-- No se usan runners self-hosted.
-- `main` está protegida con Pull Request y checks obligatorios.
+Site HMR is disabled by default: mobile browsers suspend the page while the native file picker is open, and reconnecting HMR can reload it when the user returns. Use `bun run --cwd apps/site dev:hmr` when hot reload is needed on desktop.
 
-Si encuentras un problema de seguridad, sigue las instrucciones de [SECURITY.md](SECURITY.md).
+## Paquetes
+
+- `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css`, `tokens.js` y `tokens.d.ts`.
+- `@lumbre-ui/core` — `LumbreElement`, `defineElement`, `emit` y `ViewportController`.
+- `@lumbre-ui/router` — `RouterController` sobre `URLPattern`, con polyfill condicional y navegación SPA.
+- `@lumbre-ui/components` — componentes publicados; incluye `lm-accordion`, `lm-alert`, `lm-badge`, `lm-bitmap-editor`, `lm-breadcrumb`, `lm-breadcrumb-item`, `lm-button`, `lm-calendar`, `lm-card`, `lm-chart`, `lm-checkbox`, `lm-code`, `lm-code-editor`, `lm-color-picker`, `lm-color-swatch`, `lm-column`, `lm-console`, `lm-date-picker`, `lm-date-range-picker`, `lm-details`, `lm-dialog`, `lm-divider`, `lm-drawer`, `lm-dropzone`, `lm-editor`, `lm-empty-state`, `lm-field`, `lm-file-icon`, `lm-file-picker`, `lm-file-preview`, `lm-flag`, `lm-form`, `lm-format-bytes`, `lm-format-date`, `lm-format-number`, `lm-format-phone`, `lm-grid`, `lm-icon`, `lm-image-editor`, `lm-image-preview`, `lm-input`, `lm-keyboard`, `lm-keyboard-key`, `lm-list`, `lm-map`, `lm-markdown`, `lm-media-player`, `lm-menu`, `lm-menu-item`, `lm-option`, `lm-page-grid`, `lm-pagination`, `lm-panel`, `lm-panel-group`, `lm-panel-zone`, `lm-phone-input`, `lm-popover`, `lm-progress`, `lm-prompt`, `lm-radio`, `lm-radio-group`, `lm-relative-time`, `lm-row`, `lm-scrollbar`, `lm-select`, `lm-skeleton`, `lm-slider`, `lm-sparkline`, `lm-spinner`, `lm-svg-editor`, `lm-switch`, `lm-tab`, `lm-table`, `lm-tabs`, `lm-terminal`, `lm-textarea`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-toast`, `lm-tooltip`, `lm-tree`, `lm-tree-item`, `lm-vector-editor`, `lm-window`.
+- `@lumbre-ui/react` — wrappers React generados desde el Custom Elements Manifest, con props tipadas y eventos `onLm*`.
+- `@lumbre-ui/vue` — wrappers Vue generados desde el Custom Elements Manifest, con slots nativos y eventos `@lm-*`.
+
+## Patrocinio
+
+Lumbre UI se desarrolla en abierto y se mantiene con una gate de CI completo,
+pruebas de accesibilidad y releases en lockstep. Si tu equipo lo usa en
+producción o quieres apoyar el mantenimiento continuo, la accesibilidad y las
+próximas releases, puedes patrocinar el proyecto en
+[GitHub Sponsors](https://github.com/sponsors/janitochvvll2311).
+
+[![Patrocinar Lumbre UI](https://img.shields.io/badge/Patrocinar-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/janitochvvll2311)
 
 ## Licencia
 
-MIT. Consulta [LICENSE](LICENSE).
-
-<!-- followup-post-merge -->
-
-<!-- english-prompt-followup -->
+MIT. Ver [LICENSE](./LICENSE).
