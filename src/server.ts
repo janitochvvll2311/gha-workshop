@@ -15,4 +15,4 @@ const server = Bun.serve({
   fetch: createHandler(),
 });
 
-console.log(`Chat simulado disponible en http://${hostname}:${server.port}`);
+console.info(`Chat simulado disponible en http://${hostname}:${server.port}`);
